@@ -1,0 +1,10 @@
+# Cloudflare Pages config for fvgacquisitions.com. The site files are copied into dist/ before each publish (see README).
+name = "fvgacquisitions"
+pages_build_output_dir = "./dist"
+compatibility_date = "2025-09-01"
+
+# Form delivery: Pages cannot hold a send_email binding, so the functions hand the message to the private
+# Worker in mailer/ (it sends through Cloudflare Email Routing).
+[[services]]
+binding = "MAILER"
+service = "fvgacquisitions-mailer"

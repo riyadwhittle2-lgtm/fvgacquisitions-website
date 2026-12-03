@@ -1,0 +1,17 @@
+# Private mailer for fvgacquisitions.com's contact form (no public URL). Deploy: npx wrangler@4 deploy  (from this folder)
+name = "fvgacquisitions-mailer"
+main = "index.js"
+compatibility_date = "2025-09-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+SITE = "fvgacquisitions.com"
+FROM = "forms@fvgacquisitions.com"
+FROM_NAME = "FVG Acquisitions website"
+DESTINATION = "fvgestates@gmail.com"
+
+# Must be a verified destination in Cloudflare Email Routing (account level).
+[[send_email]]
+name = "SEND"
+destination_address = "fvgestates@gmail.com"
